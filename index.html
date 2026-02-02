@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey Farsa 👀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ffb7d5;
+      --lav:#d7c9ff;
+      --sky:#bfe7ff;
+      --mint:#c9f5df;
+      --sun:#ffe88a;
+      --ink:#3a3a55;
+      --card:#ffffffcc;
+      --glow: 0 0 24px rgba(255,183,213,.8);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Baloo 2', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 10% 10%, var(--sun), transparent 40%),
+                  radial-gradient(900px 600px at 90% 20%, var(--mint), transparent 45%),
+                  radial-gradient(900px 700px at 50% 90%, var(--lav), transparent 45%),
+                  linear-gradient(135deg, var(--sky), var(--pink));
+      overflow:hidden;
+    }
+
+    /* floating blobs */
+    .blob{position:absolute; filter: blur(20px); opacity:.6; animation: float 16s ease-in-out infinite;}
+    .b1{width:260px;height:260px;background:var(--pink);top:10%;left:5%}
+    .b2{width:300px;height:300px;background:var(--mint);top:60%;left:10%;animation-delay:-6s}
+    .b3{width:220px;height:220px;background:var(--sun);top:20%;right:8%;animation-delay:-10s}
+    .b4{width:340px;height:340px;background:var(--lav);bottom:-60px;right:30%;animation-delay:-3s}
+    @keyframes float{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-30px) translateX(20px)}}
+
+    .app{
+      position:relative;
+      height:100%;
+      display:grid;
+      place-items:center;
+      padding:16px;
+    }
+    .card{
+      width:min(920px, 100%);
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border-radius:24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.15);
+      padding:24px 20px 28px;
+      overflow:hidden;
+    }
+    header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size:clamp(1.4rem, 3.6vw, 2.2rem);
+    }
+    .subtitle{
+      font-size:clamp(1rem, 2.6vw, 1.25rem);
+      opacity:.9
+    }
+
+    .buttons{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:16px;
+      margin:18px 0 6px;
+    }
+    .fun-btn{
+      position:relative;
+      border:none;
+      border-radius:18px;
+      padding:18px 16px;
+      font-size:1.1rem;
+      font-weight:700;
+      cursor:pointer;
+      background:linear-gradient(135deg, #fff, #fff);
+      color:var(--ink);
+      box-shadow: 0 10px 30px rgba(0,0,0,.12), var(--glow);
+      animation:bounce 2.6s ease-in-out infinite;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .fun-btn::after{
+      content:"";
+      position:absolute; inset:0;
+      border-radius:18px;
+      background:linear-gradient(135deg, var(--pink), var(--lav), var(--sky), var(--mint), var(--sun));
+      opacity:.18; pointer-events:none;
+    }
+    .fun-btn:hover{
+      transform: translateY(-3px) scale(1.03);
+      filter:saturate(1.1);
+      box-shadow: 0 16px 40px rgba(0,0,0,.18), 0 0 32px rgba(215,201,255,.9);
+    }
+    .fun-btn:nth-child(2){animation-delay:-.8s}
+    .fun-btn:nth-child(3){animation-delay:-1.4s}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    .stage{
+      position:relative;
+      margin-top:12px;
+      min-height:220px;
+      border-radius:18px;
+      background:linear-gradient(180deg, #ffffffaa, #ffffff66);
+      overflow:hidden;
+    }
+
+    /* pages */
+    .page{
+      position:absolute; inset:0;
+      display:grid; place-items:center;
+      padding:20px;
+      opacity:0; transform: translateX(30px);
+      transition: opacity .35s ease, transform .35s ease;
+      pointer-events:none;
+    }
+    .page.active{
+      opacity:1; transform: translateX(0);
+      pointer-events:auto;
+    }
+    .page .content{
+      text-align:center;
+      max-width:620px;
+      animation: pop .6s ease;
+    }
+    @keyframes pop{0%{transform:scale(.96)}100%{transform:scale(1)}}
+
+    .big{
+      font-size:clamp(1.4rem, 4vw, 2.2rem);
+      margin:0 0 10px;
+    }
+    .msg{
+      font-size:clamp(1rem, 2.6vw, 1.2rem);
+    }
+
+    /* confetti */
+    .confetti{position:absolute; width:10px; height:14px; opacity:.9; animation: fall 2.4s linear infinite}
+    @keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(260px) rotate(360deg)}}
+
+    /* spinner emoji */
+    .spin{display:inline-block; animation: spin 1.2s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    footer{
+      margin-top:10px; text-align:center; opacity:.7; font-size:.9rem
+    }
+
+    @media (max-width:520px){
+      .card{padding:18px}
+      .stage{min-height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+
+  <div class="app">
+    <div class="card">
+      <header>
+        <h1>Farsa, why do you always ignore my text? 📱😅</h1>
+        <div class="subtitle">Pick one… no pressure, just friendship vibes ✨</div>
+      </header>
+
+      <section class="buttons">
+        <button class="fun-btn" data-target="p1">I am a fool 💡</button>
+        <button class="fun-btn" data-target="p2">I am a clown 🤡</button>
+        <button class="fun-btn" data-target="p3">I am a joker 🎭</button>
+        <button class="fun-btn" data-target="p4">Okay okay… I will reply 😤📱</button>
+      </section>
+
+      <section class="stage">
+        <div class="page active" id="home">
+          <div class="content">
+            <div class="big">Welcome to the Friendship Game 🎮</div>
+            <div class="msg">Choose a button above and unlock a mini world inside this world.</div>
+          </div>
+        </div>
+
+        <div class="page" id="p1">
+          <div class="content">
+            <div class="big">Lightbulb Moment! 💡</div>
+            <div class="msg">So you ignore texts because… you were busy being brilliant? Fair 😌</div>
+            <div class="spin" style="font-size:2rem; margin-top:8px">💡</div>
+          </div>
+        </div>
+
+        <div class="page" id="p2">
+          <div class="content">
+            <div class="big">Clown Energy Detected 🤡</div>
+            <div class="msg">Inbox left on read because the circus needed a star performance 🎪</div>
+          </div>
+        </div>
+
+        <div class="page" id="p3">
+          <div class="content">
+            <div class="big">Joker Mode 🎭</div>
+            <div class="msg">You vanish, then reappear with jokes like it was all planned 😏</div>
+            <div class="spin" style="font-size:2rem; margin-top:8px">🎭</div>
+          </div>
+        </div>
+
+        <div class="page" id="p4">
+          <div class="content">
+            <div class="big">MISSION COMPLETE 💖</div>
+            <div class="msg">Alright alright… you win 🥹<br>Now don’t overthink it — just reply to my text 😤📱</div>
+            <a href="https://wa.me/" target="_blank" style="display:inline-block;margin-top:14px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;background:linear-gradient(135deg,#c9f5df,#bfe7ff);color:#3a3a55;box-shadow:0 10px 30px rgba(0,0,0,.15)">Reply on WhatsApp 💬</a>
+            <div style="margin-top:10px;font-size:1.6rem" class="spin">💌</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>Made with pastel chaos & friendship 💖</footer>
+    </div>
+  </div>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const buttons = document.querySelectorAll('.fun-btn');
+    const stage = document.querySelector('.stage');
+
+    function show(id){
+      pages.forEach(p=>p.classList.remove('active'));
+      const el = document.getElementById(id);
+      el.classList.add('active');
+      sprinkle(el);
+    }
+
+    buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.target)));
+
+    function sprinkle(container){
+      for(let i=0;i<18;i++){
+        const c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'%';
+        c.style.background=[ '#ffb7d5','#d7c9ff','#bfe7ff','#c9f5df','#ffe88a' ][i%5];
+        c.style.animationDelay=(Math.random()*1.2)+'s';
+        container.appendChild(c);
+        setTimeout(()=>c.remove(),2400);
+      }
+    }
+  </script>
+</body>
+</html>
